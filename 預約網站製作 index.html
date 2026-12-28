@@ -394,8 +394,9 @@
                 const sevenDaysLater = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
                 if (sevenDaysLater.getMonth() !== d.getMonth()) return "每月最後一個星期六公休";
             }
-            // ✅ 新增：2027 年指定公休日（春節 2/4~2/9、端午 6/9、中秋 9/15）
+            // ✅ 新增：2027 年指定公休日（元旦連假 1/1~1/3、春節 2/4~2/9、端午 6/9、中秋 9/15）
             if (y === 2027) {
+                if (["1/2", "1/3"].includes(md)) return "元旦連假公休";
                 if (["2/4", "2/5", "2/6", "2/7", "2/8", "2/9"].includes(md)) return "春節連假公休";
                 if (md === "6/9") return "端午節公休";
                 if (md === "9/15") return "中秋節公休";
