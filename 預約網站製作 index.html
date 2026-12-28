@@ -119,7 +119,8 @@
                 <p class="text-red-500">※ 限預約明天開始30天內</p>
                 <p class="text-red-500 font-semibold">※ 週日全店公休</p>
                 <p>※ 金力盛週六休息</p>
-                <p class="text-red-600">※ 元旦/清明/端午/中秋公休</p>
+                <p class="text-red-600">※ 元旦/清明/端午/中秋/春節公休</p>
+                <p class="text-red-500 font-semibold col-span-2">※ 2027年起，每月最後一個星期六公休</p>
             </div>
         </div>
         <div class="relative w-full">
@@ -382,10 +383,22 @@
             const md = `${d.getMonth()+1}/${d.getDate()}`;
             const y = d.getFullYear();
             if (md === "1/1") return "元旦公休";
-            if (md === "4/4" || md === "4/5") return "清明假期公休";
+            if (md === "4/4" || (md === "4/5" && y !== 2027)) return "清明假期公休"; // 2027 年 4/5 不公休
             if (y === 2025) {
                 if (md === "5/31") return "端午節公休";
                 if (md === "10/6") return "中秋節公休";
+            }
+            // ✅ 新增：2027 年起新制度，每個月最後一個星期六全店公休（金旺昇／忍店／金力盛）
+            // 判斷方式：當天是星期六，且「7 天後」已經跨到下個月 → 就是該月最後一個星期六
+            if (y >= 2027 && d.getDay() === 6) {
+                const sevenDaysLater = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7);
+                if (sevenDaysLater.getMonth() !== d.getMonth()) return "每月最後一個星期六公休";
+            }
+            // ✅ 新增：2027 年指定公休日（春節 2/4~2/9、端午 6/9、中秋 9/15）
+            if (y === 2027) {
+                if (["2/4", "2/5", "2/6", "2/7", "2/8", "2/9"].includes(md)) return "春節連假公休";
+                if (md === "6/9") return "端午節公休";
+                if (md === "9/15") return "中秋節公休";
             }
             return null;
         }
